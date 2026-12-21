@@ -38,3 +38,14 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /** Prefixes a site-relative path with the deploy base (e.g. "/digital-instruments"). */
 export const withBase = (path = ''): string => `${BASE}/${path.replace(/^\//, '')}`;
+
+/**
+ * The public address of a path or of the current page's pathname: always on the canonical host
+ * (`site` in astro.config.mjs), without the deploy base. The GitHub Pages copy serves the same pages
+ * under /digital-instruments/, and this is how each of them names the original.
+ */
+export const canonicalUrl = (path: string, site: URL | string | undefined, base = BASE): string => {
+  const rooted = `/${path.replace(/^\//, '')}`;
+  const bare = base && (rooted === base || rooted.startsWith(`${base}/`)) ? rooted.slice(base.length) || '/' : rooted;
+  return new URL(bare, site).href;
+};

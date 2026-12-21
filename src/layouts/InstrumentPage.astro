@@ -11,7 +11,7 @@ import { instrumentBySlug, instrumentJsonLd, breadcrumbJsonLd } from '../data/in
 import { hasSongs, type InstrumentSlug } from '../data/availability';
 import type { Song } from '../data/songs';
 import { pageDescription, pageTitle, songImage, songJsonLd } from '../data/song-pages';
-import { SITE, withBase } from '../lib/site';
+import { SITE, canonicalUrl, withBase } from '../lib/site';
 
 interface Props {
   slug: InstrumentSlug;
@@ -20,9 +20,9 @@ interface Props {
 const { slug, song } = Astro.props;
 const inst = instrumentBySlug(slug);
 const site = Astro.site!;
-const url = new URL(Astro.url.pathname, site).href;
+const url = canonicalUrl(Astro.url.pathname, site);
 const image = song ? songImage(slug, song.id) : `og/${slug}.png`;
-const imageUrl = new URL(withBase(image), site).href;
+const imageUrl = canonicalUrl(image, site);
 const page = song ? { instrument: inst, song } : null;
 ---
 

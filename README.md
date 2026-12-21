@@ -4,14 +4,14 @@
 
 Six instruments, synthesized note by note in your browser. No samples, no installs, no plugins — just the Web Audio API and the physics of each instrument.
 
-**▶ Play now: [moshejs.github.io/digital-instruments](https://moshejs.github.io/digital-instruments/)**
+**▶ Play now: [digital-instruments.quentin.software](https://digital-instruments.quentin.software/)**
 
 | | | |
 |---|---|---|
-| [![Steelpan](public/og/steelpan.png)](https://moshejs.github.io/digital-instruments/steelpan/) | [![Theremin](public/og/theremin.png)](https://moshejs.github.io/digital-instruments/theremin/) | [![Kalimba](public/og/kalimba.png)](https://moshejs.github.io/digital-instruments/kalimba/) |
-| **[No. 01 — Steelpan](https://moshejs.github.io/digital-instruments/steelpan/)**<br>Strike 25 chrome pads in the authentic circle-of-fifths layout. | **[No. 02 — Theremin "Aetherwave"](https://moshejs.github.io/digital-instruments/theremin/)**<br>Play without touching — hover, or tilt and shake your phone. | **[No. 03 — Kalimba](https://moshejs.github.io/digital-instruments/kalimba/)**<br>Tap or sweep 17 steel tines; read real kalimba number tabs. |
-| [![Glass Harp](public/og/glass-harp.png)](https://moshejs.github.io/digital-instruments/glass-harp/) | [![Lever Harp](public/og/harp.png)](https://moshejs.github.io/digital-instruments/harp/) | [![Subtractive Synth](public/og/subtractive-synth.png)](https://moshejs.github.io/digital-instruments/subtractive-synth/) |
-| **[No. 04 — Glass Harp](https://moshejs.github.io/digital-instruments/glass-harp/)**<br>Circle a rim to make a glass sing; faster is louder, many fingers make chords. | **[No. 05 — Lever Harp](https://moshejs.github.io/digital-instruments/harp/)**<br>Pluck or drag for glissandos; sharping levers flip themselves for each song. | **[No. 06 — Subtractive Synth](https://moshejs.github.io/digital-instruments/subtractive-synth/)**<br>Carve a raw oscillator with a filter, envelope and reverb, and watch it on a live oscilloscope and spectrum. |
+| [![Steelpan](public/og/steelpan.png)](https://digital-instruments.quentin.software/steelpan/) | [![Theremin](public/og/theremin.png)](https://digital-instruments.quentin.software/theremin/) | [![Kalimba](public/og/kalimba.png)](https://digital-instruments.quentin.software/kalimba/) |
+| **[No. 01 — Steelpan](https://digital-instruments.quentin.software/steelpan/)**<br>Strike 25 chrome pads in the authentic circle-of-fifths layout. | **[No. 02 — Theremin "Aetherwave"](https://digital-instruments.quentin.software/theremin/)**<br>Play without touching — hover, or tilt and shake your phone. | **[No. 03 — Kalimba](https://digital-instruments.quentin.software/kalimba/)**<br>Tap or sweep 17 steel tines; read real kalimba number tabs. |
+| [![Glass Harp](public/og/glass-harp.png)](https://digital-instruments.quentin.software/glass-harp/) | [![Lever Harp](public/og/harp.png)](https://digital-instruments.quentin.software/harp/) | [![Subtractive Synth](public/og/subtractive-synth.png)](https://digital-instruments.quentin.software/subtractive-synth/) |
+| **[No. 04 — Glass Harp](https://digital-instruments.quentin.software/glass-harp/)**<br>Circle a rim to make a glass sing; faster is louder, many fingers make chords. | **[No. 05 — Lever Harp](https://digital-instruments.quentin.software/harp/)**<br>Pluck or drag for glissandos; sharping levers flip themselves for each song. | **[No. 06 — Subtractive Synth](https://digital-instruments.quentin.software/subtractive-synth/)**<br>Carve a raw oscillator with a filter, envelope and reverb, and watch it on a live oscilloscope and spectrum. |
 
 ## The instruments
 
@@ -80,12 +80,14 @@ tests/         note math, songbook, layouts, availability and harp lever logic
 
 - **72 song pages** that search engines can read without JavaScript, each with its own title, description, canonical URL and 1200×630 card (`public/og/songs/`). Song links are plain `<a>` tags, in the footer of every instrument page and in the home page songbook.
 - Open Graph and Twitter cards on every page; schema.org JSON-LD (`WebSite`, `ItemList`, `WebApplication`, `LearningResource` + `MusicComposition`, `BreadcrumbList`).
-- A sitemap with `lastmod` (taken from the last commit), `robots.txt`, and [`/llms.txt`](https://moshejs.github.io/digital-instruments/llms.txt) for AI assistants.
+- A sitemap with `lastmod` (taken from the last commit), `robots.txt`, and [`/llms.txt`](https://digital-instruments.quentin.software/llms.txt) for AI assistants.
 - Per-instrument SVG favicons, PNG/ICO fallbacks, an Apple touch icon and an installable web manifest with shortcuts to each instrument.
 
 ### Deployment
 
-Pushing to `main` runs `.github/workflows/deploy.yml`: type-check → test → build → deploy to GitHub Pages. Pull requests run the same checks without deploying.
+The canonical site is https://digital-instruments.quentin.software/, deployed by Vercel from `main`. GitHub Pages serves a copy at https://moshejs.github.io/digital-instruments/ whose canonical tags point at it.
+
+Pushing to `main` also runs `.github/workflows/deploy.yml`: type-check → test → build → deploy to GitHub Pages. Pull requests run the same checks without deploying.
 
 ## License
 

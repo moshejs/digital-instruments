@@ -2,7 +2,7 @@
 import '../styles/fonts.css';
 import '../styles/base.css';
 import SiteNav from '../components/SiteNav.astro';
-import { SERVICES, SITE, withBase } from '../lib/site';
+import { SERVICES, SITE, canonicalUrl, withBase } from '../lib/site';
 
 interface Props {
   title: string;
@@ -34,8 +34,8 @@ const {
 // Google Analytics 4 measurement ID (public). PUBLIC_GA_ID overrides it at build time.
 const gaId = import.meta.env.PUBLIC_GA_ID || 'G-N8P0ZQD3E3';
 
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const imageUrl = new URL(withBase(image), Astro.site).href;
+const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
+const imageUrl = canonicalUrl(image, Astro.site);
 ---
 
 <!doctype html>
@@ -78,7 +78,7 @@ const imageUrl = new URL(withBase(image), Astro.site).href;
     <link rel="icon" href={withBase(favicon)} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
     <link rel="manifest" href={withBase('site.webmanifest')} />
-    <link rel="sitemap" href={withBase('sitemap-index.xml')} />
+    <link rel="sitemap" href={canonicalUrl('sitemap-index.xml', Astro.site)} />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content={SITE.shortName} />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

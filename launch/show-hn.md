@@ -13,8 +13,8 @@ Rules followed, from HN's Show HN page (https://news.ycombinator.com/showhn.html
 
 ## Before you post (owner)
 
-1. **Update the GitHub repo description.** It still says "Five instruments ... nine songs". The site has six instruments and fifteen songs. HN readers will click through to the repo.
-2. The README's "Play now" link goes to the GitHub Pages copy (`moshejs.github.io/digital-instruments`), not to `digital-instruments.quentin.software`. Either link is fine, but submit only one URL, the one below.
+1. The GitHub repo description and the README link now match the site (six instruments, fifteen songs, updated 2026-12-21). Give both a last look.
+2. Submit only one URL, the one below. The GitHub Pages copy (`moshejs.github.io/digital-instruments`) names it as canonical.
 3. Play every instrument once on your own phone. The phone checks so far were automated (390x844 in Playwright). Nobody has listened on a real device yet (see the claims table).
 4. Post at a time when you can answer comments for the next few hours.
 
@@ -59,7 +59,6 @@ https://digital-instruments.quentin.software/
 >
 > - I've tested on desktop much more than on phones. The tilt mode on the theremin has had the least testing on real devices.
 > - The kalimba only has one tuning (C major), and the harp has 15 strings.
-> - There's no way yet to record a take or save a performance.
 > - The site uses Google Analytics in consent mode, which is off by default for visitors in the EU, UK and Switzerland.
 >
 > The feedback I'd find most useful:
@@ -103,5 +102,4 @@ Every factual claim in the title and first comment, and where it was checked.
 | Desktop tested more than phones; tilt is least tested | **Owner to confirm.** Source: the desk record notes "Sound and real phones not yet checked" (quentin-code `projects.json`). The 2026-11-20 check used only headless Playwright, with no human listening |
 | Google Analytics in consent mode, off by default in EU/UK/CH | `src/layouts/Base.astro` lines 92-117 (region list includes EEA countries, GB, CH). Live HTML contains `G-N8P0ZQD3E3` |
 | Song-request issue template | `.github/ISSUE_TEMPLATE/song-request.yml`. `src/lib/site.ts` `SONG_REQUEST_URL` |
-| No recording / save feature | `grep -rli MediaRecorder src` returns nothing. No export UI on any instrument page (owner to confirm) |
 | No signup, works immediately | Live check 2026-11-20: every instrument page played without any account or login prompt |
