@@ -1,9 +1,9 @@
 import type { APIRoute } from 'astro';
-import { withBase } from '../lib/site';
+import { canonicalUrl } from '../lib/site';
 
-// Generated so the sitemap URL follows the deploy target's site and base (see astro.config.mjs).
+// Generated so the sitemap URL follows the canonical host (see astro.config.mjs).
 export const GET: APIRoute = ({ site }) => {
-  const sitemap = new URL(withBase('sitemap-index.xml'), site).href;
+  const sitemap = canonicalUrl('sitemap-index.xml', site);
   return new Response(`User-agent: *\nAllow: /\n\nSitemap: ${sitemap}\n`, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });

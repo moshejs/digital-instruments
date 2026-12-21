@@ -1,4 +1,4 @@
-import { SITE, withBase } from '../lib/site';
+import { SITE, canonicalUrl } from '../lib/site';
 import type { InstrumentSlug } from './availability';
 
 export interface Instrument {
@@ -206,7 +206,7 @@ export function breadcrumbJsonLd(instrument: Instrument, url: string, site: URL)
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: SITE.name, item: new URL(withBase(), site).href },
+      { '@type': 'ListItem', position: 1, name: SITE.name, item: canonicalUrl('', site) },
       { '@type': 'ListItem', position: 2, name: instrument.name, item: url },
     ],
   };

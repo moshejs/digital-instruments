@@ -13,17 +13,18 @@ const lastmod = (() => {
   }
 })();
 
-// Two deploy targets share this config. The defaults are the GitHub Pages project site,
-// https://moshejs.github.io/digital-instruments/. Vercel (which sets VERCEL=1 in its builds) serves
-// the site at the root of https://digital-instruments.quentin.software/. SITE_URL and BASE_PATH
-// override either one.
-const onVercel = Boolean(process.env.VERCEL);
+// Two deploy targets share this config. Vercel (which sets VERCEL=1 in its builds) serves the site at
+// the root of https://digital-instruments.quentin.software/, the canonical host. GitHub Pages serves a
+// copy at https://moshejs.github.io/digital-instruments/; its canonical, og:url, JSON-LD and llms.txt
+// links all name the canonical host (canonicalUrl in src/lib/site.ts), and it has no sitemap of its own.
+// SITE_URL overrides the canonical host and BASE_PATH the base.
+const base = process.env.BASE_PATH || (process.env.VERCEL ? '/' : '/digital-instruments');
 
 export default defineConfig({
-  site: process.env.SITE_URL || (onVercel ? 'https://digital-instruments.quentin.software' : 'https://moshejs.github.io'),
-  base: process.env.BASE_PATH || (onVercel ? '/' : '/digital-instruments'),
+  site: process.env.SITE_URL || 'https://digital-instruments.quentin.software',
+  base,
   trailingSlash: 'always',
-  integrations: [
+  integrations: base !== '/' ? [] : [
     sitemap({
       filter: (page) => !page.includes('/404'),
       serialize: (item) => ({ ...item, lastmod }),

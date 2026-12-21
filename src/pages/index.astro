@@ -10,9 +10,9 @@ import { buildGlasses } from '../lib/glass-layout';
 import { HARP_STRINGS, leverPreset, pitchOf, stringGeometry } from '../lib/harp';
 import { REST, midiToName } from '../lib/music';
 import { WIDE_KEYS, keyMidi, layoutKeys } from '../lib/synth';
-import { SITE, SONG_REQUEST_URL, studioUrl, withBase } from '../lib/site';
+import { SITE, SONG_REQUEST_URL, canonicalUrl, studioUrl, withBase } from '../lib/site';
 
-const home = new URL(withBase(), Astro.site).href;
+const home = canonicalUrl('', Astro.site);
 const songInstruments = INSTRUMENTS.filter((i) => hasSongs(i.slug));
 // the mini synth keyboard, whites first so the blacks stack on top
 const miniKeys = layoutKeys(WIDE_KEYS).sort((a, b) => Number(a.black) - Number(b.black)).map((k) => ({ ...k, note: midiToName(keyMidi(4, k.semi)) }));
@@ -44,7 +44,7 @@ const jsonLd = [
     itemListElement: INSTRUMENTS.map((inst, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      url: new URL(withBase(`${inst.slug}/`), Astro.site).href,
+      url: canonicalUrl(`${inst.slug}/`, Astro.site),
       name: fullName(inst),
     })),
   },

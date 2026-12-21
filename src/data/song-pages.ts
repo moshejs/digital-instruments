@@ -9,7 +9,7 @@ import { countFlips, leverPreset, stringLabel } from '../lib/harp';
 import { SONGS, playableCount, type NoteEvent, type Song } from './songs';
 import { INSTRUMENTS, fullName, type Instrument } from './instruments';
 import { isPlayable, type InstrumentSlug, type SongInstrumentSlug } from './availability';
-import { SITE, withBase } from '../lib/site';
+import { SITE, canonicalUrl } from '../lib/site';
 
 export interface SongPage {
   instrument: Instrument;
@@ -122,7 +122,7 @@ export const lessonCopy = (slug: InstrumentSlug): Copy => copyFor(slug);
 /** schema.org: a learning resource about the composition, plus breadcrumbs. */
 export function songJsonLd(page: SongPage, url: string, image: string, site: URL): Record<string, unknown>[] {
   const { instrument, song } = page;
-  const instrumentUrl = new URL(withBase(`${instrument.slug}/`), site).href;
+  const instrumentUrl = canonicalUrl(`${instrument.slug}/`, site);
   return [
     {
       '@context': 'https://schema.org',
@@ -149,7 +149,7 @@ export function songJsonLd(page: SongPage, url: string, image: string, site: URL
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: SITE.name, item: new URL(withBase(), site).href },
+        { '@type': 'ListItem', position: 1, name: SITE.name, item: canonicalUrl('', site) },
         { '@type': 'ListItem', position: 2, name: instrument.name, item: instrumentUrl },
         { '@type': 'ListItem', position: 3, name: song.title, item: url },
       ],

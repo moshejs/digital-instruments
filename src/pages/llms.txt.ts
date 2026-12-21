@@ -6,10 +6,10 @@ import type { APIRoute } from 'astro';
 import { hasSongs } from '../data/availability';
 import { INSTRUMENTS, fullName } from '../data/instruments';
 import { pageDescription, pageTitle, songPath, songsFor } from '../data/song-pages';
-import { SITE, withBase } from '../lib/site';
+import { SITE, canonicalUrl } from '../lib/site';
 
 export const GET: APIRoute = ({ site }) => {
-  const abs = (path: string) => new URL(withBase(path), site).href;
+  const abs = (path: string) => canonicalUrl(path, site);
   const lines = [
     `# ${SITE.name}`,
     '',
