@@ -33,7 +33,7 @@ One more thing to disclose in every variant: each instrument page's footer says 
 >
 > There's a steelpan, a 17-key kalimba, a glass harp, a lever harp, a theremin and a simple synth. No account, no install, no ads. Every sound is synthesized live in the browser rather than played from a recording.
 >
-> The part that might matter for teaching is the song coach. There are 15 public-domain tunes (Twinkle Twinkle, Mary Had a Little Lamb, Ode to Joy, Frère Jacques, Amazing Grace and so on). "Listen" plays the tune. "Play along" lights up the next note to play, and it waits for the student. Each song also has a printable-style page with the notes written out in that instrument's notation: kalimba number tabs, flats on the steelpan, lever settings on the harp. For example:
+> The part that might matter for teaching is the song coach. There are 21 public-domain tunes (Twinkle Twinkle, Mary Had a Little Lamb, Ode to Joy, Frère Jacques, Amazing Grace and so on). "Listen" plays the tune. "Play along" lights up the next note to play, and it waits for the student. Each song also has a printable-style page with the notes written out in that instrument's notation: kalimba number tabs, flats on the steelpan, lever settings on the harp. For example:
 > https://digital-instruments.quentin.software/kalimba/twinkle-twinkle/
 >
 > An instrument only offers the songs it can actually play. The kalimba is tuned to C major, so it skips songs that need sharps.
@@ -59,7 +59,7 @@ Before posting, check that `/kalimba/twinkle-twinkle/` still exists (the C-major
 >
 > https://digital-instruments.quentin.software/
 >
-> It's a set of browser instruments (steelpan, kalimba, glass harp, lever harp, theremin) with 15 public-domain songs. Each song can be played back, followed note by note with the next note lit up, and read on its own page in the instrument's notation. On the lever harp, the page tells you which levers to flip for the song's key. For Greensleeves that means flipping G to G♯ mid-tune:
+> It's a set of browser instruments (steelpan, kalimba, glass harp, lever harp, theremin) with 21 public-domain songs. Each song can be played back, followed note by note with the next note lit up, and read on its own page in the instrument's notation. On the lever harp, the page tells you which levers to flip for the song's key. For Greensleeves that means flipping G to G♯ mid-tune:
 > https://digital-instruments.quentin.software/harp/greensleeves/
 >
 > What I'm unsure about, and would value a teacher's view on:
@@ -74,7 +74,7 @@ Known issue to fix or mention first: on the Greensleeves harp page the coach pan
 
 ## Variant C: r/kalimba (gated: hobby community, not music-ed)
 
-**Title:** I made a free 17-key kalimba in the browser that shows number tabs for 15 songs
+**Title:** I made a free 17-key kalimba in the browser that shows number tabs for 18 songs
 
 **Body:**
 
@@ -104,7 +104,7 @@ Known issue to fix or mention first: on the Greensleeves harp page the coach pan
 | No ads | No ad scripts in `src/layouts/Base.astro`. The only third-party script is Google Analytics (`gtag`). The desk record says `monetization_built: false` |
 | Instruments: steelpan, 17-key kalimba, glass harp, lever harp, theremin, synth | `src/data/instruments.ts`. README instrument table |
 | Synthesized live, not recordings | `src/scripts/*.ts` (oscillators and generated noise only). No audio files in `public/` (checked: 0 mp3/wav/ogg/m4a/flac) |
-| 15 public-domain songs; titles named | `src/data/songs.ts` (15 entries: twinkle-twinkle, mary-had-a-little-lamb, ode-to-joy, amazing-grace, frere-jacques, greensleeves, ...). README licence: "All melodies are in the public domain" |
+| 21 public-domain songs; titles named | `src/data/songs.ts` (21 entries: twinkle-twinkle, mary-had-a-little-lamb, ode-to-joy, amazing-grace, frere-jacques, greensleeves, ...). README licence: "All melodies are in the public domain" |
 | Listen / Play along lights the next note and waits | `src/components/CoachBand.astro`, `src/scripts/shared/guide-player.ts`. README "Learning songs". Live Listen on `/kalimba/ode-to-joy/` produced sound events (`live-playthrough.json`) |
 | Per-song pages in each instrument's notation (kalimba tabs, flats on pan, harp lever settings) | README "Learning songs". `src/components/SongSheet.astro`, `src/data/song-pages.ts` |
 | `/kalimba/twinkle-twinkle/`, `/kalimba/ode-to-joy/`, `/harp/greensleeves/` exist | Live `sitemap-0.xml` (72 song URLs, checked 2026-11-20). `/kalimba/ode-to-joy/` and `/harp/greensleeves/` returned 200 in the Playwright run. Confirm twinkle-twinkle before posting |

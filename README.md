@@ -32,12 +32,16 @@ Every instrument has a **Record a take** card: record, play it back, and downloa
 
 The subtractive synth has no songs: its page is a written explanation of how a synth makes sound, played as you read.
 
-- 🎵 **Fifteen public-domain songs** — Twinkle Twinkle, Mary Had a Little Lamb, Ode to Joy, When the Saints Go Marching In, Amazing Grace, Oh! Susanna, Greensleeves, Scarborough Fair, Londonderry Air (Danny Boy), Jingle Bells, Silent Night, We Wish You a Merry Christmas, Auld Lang Syne, Happy Birthday and Frère Jacques.
+- 🎵 **Twenty-one public-domain songs** — Twinkle Twinkle, Mary Had a Little Lamb, Ode to Joy, When the Saints Go Marching In, Amazing Grace, Oh! Susanna, Greensleeves, Scarborough Fair, Londonderry Air (Danny Boy), Jingle Bells, Silent Night, We Wish You a Merry Christmas, Auld Lang Syne, Happy Birthday, Frère Jacques, Joy to the World, The First Noel, Good King Wenceslas, Angels We Have Heard on High, Away in a Manger and God Rest Ye Merry, Gentlemen.
 - ▶ **Listen** plays the tune; ◎ **Play Along** lights the next pad, tine, glass or string (or sweeps a target across the theremin and scores how long you stay on pitch).
-- 🔗 **A page for every song on every instrument** — `/kalimba/ode-to-joy/` opens the kalimba with the song ready, followed by a written lesson with every note in that instrument's notation (kalimba tabs, flats on the pan, lever settings on the harp). Old `?song=` links still work.
+- 🔗 **A page for a song on every instrument that can play it** — `/kalimba/ode-to-joy/` opens the kalimba with the song ready, followed by a written lesson with every note in that instrument's notation (kalimba tabs, flats on the pan, lever settings on the harp). The last six carols have no pages of their own (`ownPage: false` in `songs.ts`) and open from links like `/kalimba/?song=joy-to-the-world`. Old `?song=` links still work.
 - Each instrument only offers songs it can really play: the C-major kalimba explains which ones need sharps or flats. The harp sets its levers for each song's key and flips them mid-song when a melody needs it (Greensleeves uses both G and G♯).
 
-Every melody was transcribed, then independently re-derived note by note by a second pass that corrected errors before they shipped.
+Every melody was transcribed, then independently re-derived note by note by a second pass that corrected errors before they shipped. The last six were set from the Open Hymnal Project's public-domain scores and checked against a second source.
+
+## Offline
+
+The site is installable and works without a connection after the first visit. `src/offline/integration.mjs` writes `sw.js` at the end of every build with the list of files to keep: the home page, every instrument, scripts, styles, fonts and icons (no social cards). Song pages are kept as they are visited; one that was never visited opens offline as its instrument with the song loaded. Pages always come from the network when there is one. The worker is not registered by `npm run dev`; use `npm run build && npm run preview`.
 
 ## Development
 

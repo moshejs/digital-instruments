@@ -51,7 +51,7 @@ https://digital-instruments.quentin.software/
 >
 > All the reverbs use impulse responses generated from decaying noise when the page loads, so the site doesn't download any audio files.
 >
-> There are also 15 public-domain songs (Ode to Joy, Greensleeves, Scarborough Fair and so on). "Listen" plays a song. "Play along" lights up the next pad, tine, glass or string. On the theremin it moves a target across the field and scores how long you stay on pitch. An instrument only offers the songs it can actually play: the kalimba is tuned to C major, so songs that need sharps are left out. Every song has its own page on every instrument that can play it, 72 pages in all. Each page shows the written notes in that instrument's own notation, like kalimba number tabs or harp lever settings, and works without JavaScript.
+> There are also 21 public-domain songs (Ode to Joy, Greensleeves, Scarborough Fair and so on). "Listen" plays a song. "Play along" lights up the next pad, tine, glass or string. On the theremin it moves a target across the field and scores how long you stay on pitch. An instrument only offers the songs it can actually play: the kalimba is tuned to C major, so songs that need sharps are left out. Every song has its own page on every instrument that can play it, 72 pages in all. Each page shows the written notes in that instrument's own notation, like kalimba number tabs or harp lever settings, and works without JavaScript.
 >
 > The site is a static Astro site written in TypeScript, with no audio libraries. Vitest covers the note math, the layouts, which songs fit which instrument, and the harp lever logic. The code is MIT-licensed: https://github.com/moshejs/digital-instruments
 >
@@ -92,7 +92,7 @@ Every factual claim in the title and first comment, and where it was checked.
 | Theremin: two crossfaded oscillators, vibrato LFO, portamento, tilt/shake on phones, oscilloscope | `src/scripts/theremin.ts` header, lines 398-442 (DeviceOrientation/DeviceMotion). README table |
 | Synth: osc → lowpass → ADSR → convolver reverb, oscilloscope and spectrum, explainer page | `src/scripts/subtractive-synth.ts` lines 1-6 and 64-65. README "Learning songs" paragraph |
 | Reverb impulses are generated noise at load time | `src/lib/audio.ts` line 60 (`makeImpulse`). `src/scripts/subtractive-synth.ts` line 65 comment |
-| 15 public-domain songs, including Ode to Joy, Greensleeves, Scarborough Fair | `src/data/songs.ts` (15 `id:` entries). README list. Home page copy "fifteen songs". The README licence section says the melodies are public domain |
+| 21 public-domain songs, including Ode to Joy, Greensleeves, Scarborough Fair | `src/data/songs.ts` (21 `id:` entries). README list. Home page copy "twenty-one songs". The README licence section says the melodies are public domain |
 | Listen / Play along; theremin scores time on pitch | `src/components/CoachBand.astro` (`btnListen`, `btnGuide`). README "Learning songs". Live: Listen on `/kalimba/ode-to-joy/` triggered 12 new audio-source starts (`live-playthrough.json`) |
 | Instruments only offer songs they can play; kalimba is C major | `src/data/availability.ts` lines 3, 30, 45 |
 | 72 song pages, own notation per instrument, readable without JavaScript | Live `sitemap-0.xml`: 79 URLs, 72 of them song pages (checked 2026-11-20). README "SEO and sharing". `src/components/SongSheet.astro` |

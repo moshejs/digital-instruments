@@ -15,7 +15,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     `> ${SITE.description}`,
     '',
-    'Everything runs in the browser with the Web Audio API: free, no sign-up, no downloads. Each song page loads the instrument with the song ready, offers Listen and Play along (the next note lights up until you play it), and prints every note in the instrument\'s own notation. All songs are public domain or traditional.',
+    'Everything runs in the browser with the Web Audio API: free, no sign-up, no ads, no downloads, and it keeps working offline after the first visit. Each song page loads the instrument with the song ready, offers Listen and Play along (the next note lights up until you play it), and prints every note in the instrument\'s own notation. All songs are public domain or traditional.',
     '',
     '## Instruments',
     '',

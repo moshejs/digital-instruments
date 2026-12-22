@@ -302,7 +302,7 @@ export function mountGuide(slug: InstrumentSlug, host: GuideHost, copy: GuideCop
   const player = new GuidePlayer(host, copy);
   player.instrument = slug;
   const pick = (song: Song) => {
-    if (setSongInUrl(song.id, song.title)) return; // opening that song's own page
+    if (setSongInUrl(song)) return; // opening that song's own page
     markActive(buttons, song.id);
     host.unlock();
     player.load(song);
@@ -341,7 +341,7 @@ export function mountGuide(slug: InstrumentSlug, host: GuideHost, copy: GuideCop
   const linked = findSong(songIdFromUrl());
   if (linked && !unavailableReason(slug, linked)) {
     markActive(buttons, linked.id);
-    setSongInUrl(linked.id, linked.title);
+    setSongInUrl(linked);
     player.load(linked, { scroll: false });
   }
   return player;

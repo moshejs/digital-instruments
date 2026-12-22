@@ -112,25 +112,28 @@ export function songIdFromUrl(): string | null {
  * Points the address bar at the song's own page, so it can be shared. On a
  * song page, picking a different song opens that song's page instead (its
  * written lesson would otherwise describe the wrong song); returns true then.
+ * A song without a page is a ?song= link to the instrument.
  */
-export function setSongInUrl(id: string, title?: string): boolean {
+export function setSongInUrl({ id, title, ownPage }: Song): boolean {
   const main = document.getElementById('main');
   const root = main?.dataset.instrumentPath;
   if (!root) return false;
-  const path = `${root}${id}/`;
+  const path = ownPage === false ? root : `${root}${id}/`;
   if (main.dataset.song && main.dataset.song !== id) {
-    window.location.assign(path);
+    window.location.assign(ownPage === false ? `${root}?song=${id}` : path);
     return true;
   }
-  if (window.location.pathname !== path) {
-    // keep any campaign tag (?ref=…) so analytics still credits the source
-    const params = new URLSearchParams(window.location.search);
+  // keep any campaign tag (?ref=…) so analytics still credits the source
+  const params = new URLSearchParams(window.location.search);
+  const linked = params.get('song');
+  if (window.location.pathname !== path || linked !== (ownPage === false ? id : null)) {
     params.delete('song');
+    if (ownPage === false) params.set('song', id);
     const query = params.toString();
     window.history.replaceState(null, '', `${path}${query ? `?${query}` : ''}${window.location.hash}`);
   }
   // on the instrument's own page, the tab names the song you're practising
-  if (title && !main.dataset.song) document.title = `${title} · ${instrumentTitle}`;
+  if (!main.dataset.song) document.title = `${title} · ${instrumentTitle}`;
   return false;
 }
 

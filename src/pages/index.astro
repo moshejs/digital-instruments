@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { INSTRUMENTS, fullName } from '../data/instruments';
 import { SONGS, findSong } from '../data/songs';
 import { hasSongs, unavailableReason } from '../data/availability';
-import { songPath } from '../data/song-pages';
+import { songLink } from '../data/song-pages';
 import { buildPads } from '../lib/steelpan-layout';
 import { buildTines } from '../lib/kalimba-layout';
 import { buildGlasses } from '../lib/glass-layout';
@@ -68,7 +68,7 @@ const jsonLd = [
       <div class="signal" aria-hidden="true"></div>
       <p class="lede">
         Real instruments, synthesized note by note in your browser. Strike, hover, tap, rub, strum or sculpt.
-        No samples, no installs, and fifteen songs to learn with a guide that lights the way.
+        No samples, no installs, and twenty-one songs to learn with a guide that lights the way.
       </p>
     </header>
 
@@ -139,7 +139,7 @@ const jsonLd = [
     <section class="songbook" id="songbook" aria-labelledby="songbook-title">
       <div class="section-head">
         <h2 id="songbook-title">The Songbook</h2>
-        <p>Fifteen public-domain melodies, from nursery tunes to carols. Each link opens the instrument with the song ready to play and every note written out underneath. The C-major kalimba sits out the songs with sharps and flats, and the synth is for sound design, so it has no songs of its own.</p>
+        <p>Twenty-one public-domain melodies, from nursery tunes to carols. Each link opens the instrument with the song ready to play, and the first fifteen have every note written out underneath. The C-major kalimba sits out the songs with sharps and flats, and the synth is for sound design, so it has no songs of its own.</p>
       </div>
       <div class="table-wrap">
         <table>
@@ -164,7 +164,7 @@ const jsonLd = [
                     const reason = unavailableReason(inst.slug, s);
                     return reason
                       ? <span class="go na" title={`${inst.name}: ${reason}`}>{inst.short}<span class="sr-only"> — not available: {reason}</span></span>
-                      : <a class="go" style={`--go:${inst.accent}`} href={withBase(songPath(inst.slug, s.id))} aria-label={`Play ${s.title} on the ${inst.name.toLowerCase()}`}>{inst.short}</a>;
+                      : <a class="go" style={`--go:${inst.accent}`} href={withBase(songLink(inst.slug, s))} aria-label={`Play ${s.title} on the ${inst.name.toLowerCase()}`}>{inst.short}</a>;
                   })}
                 </td>
               </tr>
@@ -189,6 +189,10 @@ const jsonLd = [
         <div>
           <h3>Played with your body</h3>
           <p>Strike the pan, hover over the theremin (or tilt your phone), tap or sweep the kalimba tines, circle the glass rims with as many fingers as you like, drag across the harp for a glissando, and hold a chord on the synth while you sweep its filter.</p>
+        </div>
+        <div>
+          <h3>Works offline</h3>
+          <p>After your first visit, your browser keeps a copy, so every instrument and every song still plays with no connection. Install it from your browser's menu to open it like an app. There is no account to make and there are no ads.</p>
         </div>
       </div>
     </section>
@@ -386,7 +390,8 @@ const jsonLd = [
   }
 
   /* ── workshop notes ── */
-  .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); margin-top: 26px; border-top: 1px solid var(--rule); padding-top: 22px; }
+  .notes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); margin-top: 26px; border-top: 1px solid var(--rule); padding-top: 22px; }
+  @media (max-width: 1100px) { .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 860px) { .notes { grid-template-columns: 1fr; } }
   .notes h3 { margin: 0 0 8px; font-size: 17px; font-weight: 600; }
   .notes p { margin: 0; color: var(--ink-2); line-height: 1.65; font-size: 15px; }

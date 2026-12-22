@@ -800,7 +800,7 @@ function init(): void {
   $('power').addEventListener('click', powerOn);
 
   const buttons = renderSongList($('songList'), SONGS, (song) => {
-    if (setSongInUrl(song.id, song.title)) return; // opening that song's own page
+    if (setSongInUrl(song)) return; // opening that song's own page
     markActive(buttons, song.id);
     powerOn();
     player.load(song);
@@ -848,7 +848,7 @@ function init(): void {
   const linked = findSong(songIdFromUrl());
   if (linked) {
     markActive(buttons, linked.id);
-    setSongInUrl(linked.id, linked.title);
+    setSongInUrl(linked);
     player.load(linked, { scroll: false });
   }
 }

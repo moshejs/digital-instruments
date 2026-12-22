@@ -10,8 +10,8 @@ const pads = buildPads();
 const padNotes = new Set(pads.map((p) => p.note));
 
 describe('songbook', () => {
-  it('has fifteen songs with unique, URL-safe ids', () => {
-    expect(SONGS).toHaveLength(15);
+  it('has twenty-one songs with unique, URL-safe ids', () => {
+    expect(SONGS).toHaveLength(21);
     const ids = SONGS.map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/);

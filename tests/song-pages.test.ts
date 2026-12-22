@@ -1,13 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { SONGS } from '../src/data/songs';
-import { notate, pageDescription, pageTitle, phrases, songPages, songPath } from '../src/data/song-pages';
+import { notate, pageDescription, pageTitle, phrases, songLink, songPages, songPath } from '../src/data/song-pages';
 
 describe('song pages', () => {
   const pages = songPages();
 
-  it('makes one page per playable song: fifteen per instrument, twelve on the C-major kalimba', () => {
+  it('makes one page per playable song that has its own page: fifteen per instrument, twelve on the C-major kalimba', () => {
     expect(pages).toHaveLength(15 * 4 + 12);
     expect(new Set(pages.map((p) => songPath(p.instrument.slug, p.song.id))).size).toBe(pages.length);
+  });
+
+  it('makes no page for songs marked ownPage: false, and links to the instrument with the song loaded', () => {
+    const pageless = SONGS.filter((s) => s.ownPage === false);
+    expect(pageless).toHaveLength(6);
+    for (const song of pageless) {
+      expect(pages.some((p) => p.song.id === song.id)).toBe(false);
+      expect(songLink('kalimba', song)).toBe(`kalimba/?song=${song.id}`);
+    }
+    expect(songLink('kalimba', SONGS[0])).toBe('kalimba/twinkle-twinkle/');
   });
 
   it('gives every page a unique title, and descriptions short enough for search results', () => {
