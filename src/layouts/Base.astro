@@ -117,6 +117,17 @@ const imageUrl = canonicalUrl(image, Astro.site);
       })();
     </script>
 
+    <!-- Keeps the site for offline use (src/offline/sw.js) -->
+    {import.meta.env.PROD && (
+      <script is:inline define:vars={{ worker: withBase('sw.js') }}>
+        if ('serviceWorker' in navigator) {
+          addEventListener('load', function () {
+            navigator.serviceWorker.register(worker).catch(function () {});
+          });
+        }
+      </script>
+    )}
+
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     <slot name="head" />
   </head>

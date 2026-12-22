@@ -2,6 +2,7 @@
 import { execSync } from 'node:child_process';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import offline from './src/offline/integration.mjs';
 
 // The last commit's date stands in for every page's lastmod: the site is built
 // as a whole, so a page is never newer than the commit it was built from.
@@ -24,10 +25,13 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://digital-instruments.quentin.software',
   base,
   trailingSlash: 'always',
-  integrations: base !== '/' ? [] : [
-    sitemap({
-      filter: (page) => !page.includes('/404'),
-      serialize: (item) => ({ ...item, lastmod }),
-    }),
+  integrations: [
+    ...(base !== '/' ? [] : [
+      sitemap({
+        filter: (page) => !page.includes('/404'),
+        serialize: (item) => ({ ...item, lastmod }),
+      }),
+    ]),
+    offline(),
   ],
 });

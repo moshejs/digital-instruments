@@ -4,6 +4,8 @@
  * Every melody is public domain / traditional. Each was transcribed and then
  * independently re-derived note-by-note by a second pass that corrected errors
  * (e.g. Scarborough Fair restored to its raised-sixth Dorian mode).
+ * The six carols at the end were set from the Open Hymnal Project's public-domain scores
+ * (openhymnal.org), moved into C major or A minor, and checked against a second source.
  * All notes sit between C4 and C6, so they fit both the steelpan and the theremin.
  */
 import { REST, canonicalNote } from '../lib/music';
@@ -29,6 +31,11 @@ export interface Song {
   difficulty: Difficulty;
   description: string;
   notes: NoteEvent[];
+  /**
+   * false: the song is in every instrument's song list and opens from
+   * /kalimba/?song=<id>, but has no page of its own.
+   */
+  ownPage?: false;
 }
 
 type Raw = [note: string, beats: number, lyric?: string];
@@ -329,6 +336,131 @@ export const SONGS: Song[] = [
       ['G5', 0.5, 'Morn-'], ['A5', 0.5, 'ing'], ['G5', 0.5, 'bells'], ['F5', 0.5, 'are'], ['E5', 1, 'ring-'], ['C5', 1, 'ing'],
       ['G5', 0.5, 'morn-'], ['A5', 0.5, 'ing'], ['G5', 0.5, 'bells'], ['F5', 0.5, 'are'], ['E5', 1, 'ring-'], ['C5', 1, 'ing'],
       ['C5', 1, 'Ding'], ['G4', 1, 'dang'], ['C5', 2, 'dong'], ['C5', 1, 'ding'], ['G4', 1, 'dang'], ['C5', 2, 'dong'],
+    ],
+  ),
+  song(
+    {
+      id: 'joy-to-the-world',
+      title: 'Joy to the World',
+      origin: 'Tune by Lowell Mason, 1836; words by Isaac Watts, 1719',
+      key: 'C major',
+      tempo: 80,
+      timeSignature: '2/4',
+      difficulty: 'Medium',
+      description: 'It opens with a whole scale, top to bottom. Then it climbs back up to where it began.',
+      ownPage: false,
+    },
+    [
+      ['C5', 1, 'Joy'], ['B4', 0.75, 'to'], ['A4', 0.25, 'the'], ['G4', 1.5, 'world,'], ['F4', 0.5, 'the'], ['E4', 1, 'Lord'], ['D4', 1, 'is'], ['C4', 1.5, 'come!'], ['G4', 0.5, 'Let'],
+      ['A4', 1.5, 'earth'], ['A4', 0.5, 're-'], ['B4', 1.5, 'ceive'], ['B4', 0.5, 'her'], ['C5', 1.5, 'King;'], ['C5', 0.5, 'Let'],
+      ['C5', 0.5, 'ev-'], ['B4', 0.5], ['A4', 0.5, "'ry"], ['G4', 0.5], ['G4', 0.75, 'heart'], ['F4', 0.25], ['E4', 0.5], ['C5', 0.5, 'pre-'],
+      ['C5', 0.5, 'pare'], ['B4', 0.5], ['A4', 0.5, 'Him'], ['G4', 0.5], ['G4', 0.75, 'room,'], ['F4', 0.25], ['E4', 0.5], ['E4', 0.5, 'And'],
+      ['E4', 0.5, "heav'n"], ['E4', 0.5, 'and'], ['E4', 0.5, 'na-'], ['E4', 0.25, 'ture'], ['F4', 0.25], ['G4', 1.5, 'sing,'], ['F4', 0.25, 'And'], ['E4', 0.25],
+      ['D4', 0.5, "heav'n"], ['D4', 0.5, 'and'], ['D4', 0.5, 'na-'], ['D4', 0.25, 'ture'], ['E4', 0.25], ['F4', 1.5, 'sing,'], ['E4', 0.25, 'And'], ['D4', 0.25],
+      ['C4', 0.5, "heav'n,"], ['C5', 1], ['A4', 0.5, 'and'], ['G4', 0.75, "heav'n"], ['F4', 0.25], ['E4', 0.5], ['F4', 0.5, 'and'], ['E4', 1, 'na-'], ['D4', 1, 'ture'], ['C4', 2, 'sing.'],
+    ],
+  ),
+  song(
+    {
+      id: 'the-first-noel',
+      title: 'The First Noel',
+      origin: 'English carol, traditional; printed by 1823',
+      key: 'C major',
+      tempo: 100,
+      timeSignature: '3/4',
+      difficulty: 'Medium',
+      description: 'Long and unhurried, and it only spans one octave. The same climbing phrase comes round three times.',
+      ownPage: false,
+    },
+    [
+      ['E4', 0.5, 'The'], ['D4', 0.5],
+      ['C4', 1.5, 'first'], ['D4', 0.5], ['E4', 0.5, 'No-'], ['F4', 0.5], ['G4', 2, 'el'], ['A4', 0.5, 'the'], ['B4', 0.5], ['C5', 1, 'an-'], ['B4', 1, 'gel'], ['A4', 1, 'did'], ['G4', 2, 'say'], ['A4', 0.5, 'Was'], ['B4', 0.5, 'to'],
+      ['C5', 1, 'cer-'], ['B4', 1, 'tain'], ['A4', 1, 'poor'], ['G4', 1, 'shep-'], ['A4', 1, 'herds'], ['B4', 1, 'in'], ['C5', 1, 'fields'], ['G4', 1, 'as'], ['F4', 1, 'they'], ['E4', 2, 'lay;'], ['E4', 0.5, 'In'], ['D4', 0.5],
+      ['C4', 1.5, 'fields'], ['D4', 0.5], ['E4', 0.5, 'where'], ['F4', 0.5], ['G4', 2, 'they'], ['A4', 0.5, 'lay'], ['B4', 0.5], ['C5', 1, 'tend-'], ['B4', 1, 'ing'], ['A4', 1, 'their'], ['G4', 2, 'sheep,'], ['A4', 0.5, 'On'], ['B4', 0.5, 'a'],
+      ['C5', 1, 'cold'], ['B4', 1, 'win-'], ['A4', 1, "ter's"], ['G4', 1, 'night'], ['A4', 1], ['B4', 1, 'that'], ['C5', 1, 'was'], ['G4', 1], ['F4', 1, 'so'], ['E4', 2, 'deep.'], ['E4', 0.5, 'No-'], ['D4', 0.5],
+      ['C4', 1.5, 'el,'], ['D4', 0.5], ['E4', 0.5, 'No-'], ['F4', 0.5], ['G4', 2, 'el,'], ['C5', 0.5, 'No-'], ['B4', 0.5], ['A4', 2, 'el,'], ['A4', 1, 'No-'], ['G4', 3, 'el,'],
+      ['C5', 1, 'Born'], ['B4', 1, 'is'], ['A4', 1, 'the'], ['G4', 1, 'King'], ['A4', 1], ['B4', 1, 'of'], ['C5', 1, 'Is-'], ['G4', 1], ['F4', 1, 'ra-'], ['E4', 2, 'el.'],
+    ],
+  ),
+  song(
+    {
+      id: 'good-king-wenceslas',
+      title: 'Good King Wenceslas',
+      origin: 'Tune from Piae Cantiones, 1582; words by John Mason Neale, 1853',
+      key: 'C major',
+      tempo: 132,
+      timeSignature: '4/4',
+      difficulty: 'Easy',
+      description: 'A spring carol that became a winter story. Steady quarter notes, and the first two lines share a tune.',
+      ownPage: false,
+    },
+    [
+      ['C5', 1, 'Good'], ['C5', 1, 'King'], ['C5', 1, 'Wen-'], ['D5', 1, 'ces-'], ['C5', 1, 'las'], ['C5', 1, 'looked'], ['G4', 2, 'out'], ['A4', 1, 'On'], ['G4', 1, 'the'], ['A4', 1, 'Feast'], ['B4', 1, 'of'], ['C5', 2, 'Ste-'], ['C5', 2, 'phen,'],
+      ['C5', 1, 'When'], ['C5', 1, 'the'], ['C5', 1, 'snow'], ['D5', 1, 'lay'], ['C5', 1, 'round'], ['C5', 1, 'a-'], ['G4', 2, 'bout,'], ['A4', 1, 'Deep'], ['G4', 1, 'and'], ['A4', 1, 'crisp'], ['B4', 1, 'and'], ['C5', 2, 'e-'], ['C5', 2, 'ven;'],
+      ['G5', 1, 'Bright-'], ['F5', 1, 'ly'], ['E5', 1, 'shone'], ['D5', 1, 'the'], ['E5', 1, 'moon'], ['D5', 1, 'that'], ['C5', 2, 'night,'], ['A4', 1, 'Though'], ['G4', 1, 'the'], ['A4', 1, 'frost'], ['B4', 1, 'was'], ['C5', 2, 'cru-'], ['C5', 2, 'el,'],
+      ['G4', 1, 'When'], ['G4', 1, 'a'], ['A4', 1, 'poor'], ['B4', 1, 'man'], ['C5', 1, 'came'], ['C5', 1, 'in'], ['D5', 2, 'sight,'], ['G5', 1, 'Gath-'], ['F5', 1, "'ring"], ['E5', 1, 'win-'], ['D5', 1, 'ter'], ['C5', 2, 'fu-'], ['F5', 2], ['C5', 4, 'el.'],
+    ],
+  ),
+  song(
+    {
+      id: 'angels-we-have-heard-on-high',
+      title: 'Angels We Have Heard on High',
+      origin: 'French carol, traditional; English words by James Chadwick, 1862',
+      key: 'C major',
+      tempo: 120,
+      timeSignature: '4/4',
+      difficulty: 'Hard',
+      description: 'The long “Gloria” is one falling pattern, played three times, each a step lower.',
+      ownPage: false,
+    },
+    [
+      ['E5', 1, 'An-'], ['E5', 1, 'gels'], ['E5', 1, 'we'], ['G5', 1, 'have'], ['G5', 1.5, 'heard'], ['F5', 0.5, 'on'], ['E5', 2, 'high,'], ['E5', 1, 'Sweet-'], ['D5', 1, 'ly'], ['E5', 1, 'sing-'], ['G5', 1, 'ing'], ['E5', 1.5, "o'er"], ['D5', 0.5, 'the'], ['C5', 2, 'plains,'],
+      ['E5', 1, 'And'], ['E5', 1, 'the'], ['E5', 1, 'moun-'], ['G5', 1, 'tains'], ['G5', 1.5, 'in'], ['F5', 0.5, 're-'], ['E5', 2, 'ply'], ['E5', 1, 'Ech-'], ['D5', 1, 'o-'], ['E5', 1, 'ing'], ['G5', 1, 'their'], ['E5', 1.5, 'joy-'], ['D5', 0.5, 'ous'], ['C5', 2, 'strains.'],
+      ['G5', 2, 'Glo-'], ['A5', 0.5], ['G5', 0.5], ['F5', 0.5], ['E5', 0.5], ['F5', 2], ['G5', 0.5], ['F5', 0.5], ['E5', 0.5], ['D5', 0.5], ['E5', 2], ['F5', 0.5], ['E5', 0.5], ['D5', 0.5], ['C5', 0.5], ['D5', 1.5], ['G4', 0.5, 'ri-'], ['G4', 2, 'a,'],
+      ['C5', 1, 'in'], ['D5', 1, 'ex-'], ['E5', 1, 'cel-'], ['F5', 1, 'sis'], ['E5', 2, 'De-'], ['D5', 2, 'o!'],
+      ['G5', 2, 'Glo-'], ['A5', 0.5], ['G5', 0.5], ['F5', 0.5], ['E5', 0.5], ['F5', 2], ['G5', 0.5], ['F5', 0.5], ['E5', 0.5], ['D5', 0.5], ['E5', 2], ['F5', 0.5], ['E5', 0.5], ['D5', 0.5], ['C5', 0.5], ['D5', 1.5], ['G4', 0.5, 'ri-'], ['G4', 2, 'a,'],
+      ['C5', 1, 'in'], ['D5', 1, 'ex-'], ['E5', 1, 'cel-'], ['F5', 1, 'sis'], ['E5', 2, 'De-'], ['D5', 2], ['C5', 4, 'o!'],
+    ],
+  ),
+  song(
+    {
+      id: 'away-in-a-manger',
+      title: 'Away in a Manger',
+      origin: 'Tune by James R. Murray, 1887; words anonymous, 1880s',
+      key: 'C major',
+      tempo: 96,
+      timeSignature: '3/4',
+      difficulty: 'Easy',
+      description: 'A slow waltz that keeps drifting downwards. Let every note ring into the next.',
+      ownPage: false,
+    },
+    [
+      ['G5', 1, 'A-'],
+      ['G5', 1.5, 'way'], ['F5', 0.5, 'in'], ['E5', 1, 'a'], ['E5', 1.5, 'man-'], ['D5', 0.5, 'ger,'], ['C5', 1, 'No'], ['C5', 1, 'crib'], ['B4', 1, 'for'], ['A4', 1, 'a'], ['G4', 2, 'bed,'], ['G4', 1, 'The'],
+      ['G4', 1.5, 'lit-'], ['A4', 0.5, 'tle'], ['G4', 1, 'Lord'], ['G4', 1, 'Je-'], ['D5', 1, 'sus'], ['B4', 1, 'Laid'], ['A4', 1, 'down'], ['G4', 1, 'His'], ['C5', 1, 'sweet'], ['E5', 2, 'head.'], ['G5', 1, 'The'],
+      ['G5', 1.5, 'stars'], ['F5', 0.5, 'in'], ['E5', 1, 'the'], ['E5', 1.5, 'sky'], ['D5', 0.5], ['C5', 1, 'Looked'], ['C5', 1, 'down'], ['B4', 1, 'where'], ['A4', 1, 'He'], ['G4', 2, 'lay,'], ['G4', 1, 'The'],
+      ['F5', 1.5, 'lit-'], ['E5', 0.5, 'tle'], ['D5', 1, 'Lord'], ['E5', 1, 'Je-'], ['D5', 1, 'sus'], ['C5', 1, 'A-'], ['D5', 1, 'sleep'], ['A4', 1, 'on'], ['B4', 1, 'the'], ['C5', 2, 'hay.'],
+    ],
+  ),
+  song(
+    {
+      id: 'god-rest-ye-merry-gentlemen',
+      title: 'God Rest Ye Merry, Gentlemen',
+      origin: 'English carol, traditional; words printed about 1760',
+      key: 'A minor',
+      tempo: 144,
+      timeSignature: '4/4',
+      difficulty: 'Medium',
+      description: 'A minor-key carol with a brisk walking beat. After the opening leap it mostly moves by step.',
+      ownPage: false,
+    },
+    [
+      ['A4', 1, 'God'],
+      ['A4', 1, 'rest'], ['E5', 1, 'ye'], ['E5', 1, 'mer-'], ['D5', 1, 'ry,'], ['C5', 1, 'gen-'], ['B4', 1, 'tle-'], ['A4', 1, 'men,'], ['G4', 1, 'Let'], ['A4', 1, 'no-'], ['B4', 1, 'thing'], ['C5', 1, 'you'], ['D5', 1, 'dis-'], ['E5', 3, 'may,'], ['A4', 1, 'Re-'],
+      ['A4', 1, 'mem-'], ['E5', 1, 'ber'], ['E5', 1, 'Christ'], ['D5', 1, 'our'], ['C5', 1, 'Sav-'], ['B4', 1], ['A4', 1, 'ior'], ['G4', 1, 'Was'], ['A4', 1, 'born'], ['B4', 1, 'on'], ['C5', 1, 'Christ-'], ['D5', 1, 'mas'], ['E5', 2, 'Day,'], ['REST', 1], ['E5', 1, 'To'],
+      ['F5', 1, 'save'], ['D5', 1, 'us'], ['E5', 1, 'all'], ['F5', 1, 'from'], ['G5', 1, 'Sa-'], ['A5', 1, "tan's"], ['E5', 1, "pow'r"], ['D5', 1, 'When'], ['C5', 1, 'we'], ['A4', 1, 'were'], ['B4', 1, 'gone'], ['C5', 1, 'a-'], ['D5', 2, 'stray.'], ['C5', 1, 'O'], ['D5', 1],
+      ['E5', 2, 'ti-'], ['F5', 1, 'dings'], ['E5', 1, 'of'], ['E5', 1, 'com-'], ['D5', 1], ['C5', 1, 'fort'], ['B4', 1, 'and'], ['A4', 2, 'joy,'], ['C5', 0.5, 'com-'], ['B4', 0.5, 'fort'], ['A4', 1, 'and'], ['D5', 2, 'joy,'], ['C5', 1, 'O'], ['D5', 1],
+      ['E5', 1, 'ti-'], ['F5', 1], ['G5', 1, 'dings'], ['A5', 1, 'of'], ['E5', 1, 'com-'], ['D5', 1], ['C5', 1, 'fort'], ['B4', 1, 'and'], ['A4', 3, 'joy.'],
     ],
   ),
 ];

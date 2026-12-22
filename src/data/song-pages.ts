@@ -1,5 +1,6 @@
 /**
- * Every song an instrument can play gets its own page (/kalimba/ode-to-joy/):
+ * Every song an instrument can play gets its own page (/kalimba/ode-to-joy/),
+ * unless the song says `ownPage: false`:
  * the instrument with the song preloaded, plus a written lesson that search
  * engines and screen readers can read without running any JavaScript.
  */
@@ -16,7 +17,8 @@ export interface SongPage {
   song: Song;
 }
 
-export const songsFor = (slug: InstrumentSlug): Song[] => SONGS.filter((s) => isPlayable(slug, s));
+/** The songs with a page on this instrument. */
+export const songsFor = (slug: InstrumentSlug): Song[] => SONGS.filter((s) => s.ownPage !== false && isPlayable(slug, s));
 export const instrumentsFor = (song: Song): Instrument[] => INSTRUMENTS.filter((i) => isPlayable(i.slug, song));
 
 export const songPages = (): SongPage[] =>
@@ -24,6 +26,9 @@ export const songPages = (): SongPage[] =>
 
 /** Site-relative paths (pass through withBase for links). */
 export const songPath = (slug: InstrumentSlug, id: string): string => `${slug}/${id}/`;
+/** Where a song opens on an instrument: its own page, or the instrument with the song loaded. */
+export const songLink = (slug: InstrumentSlug, song: Song): string =>
+  song.ownPage === false ? `${slug}/?song=${song.id}` : songPath(slug, song.id);
 export const songImage = (slug: InstrumentSlug, id: string): string => `og/songs/${slug}--${id}.png`;
 
 /** A note in the instrument's own notation: kalimba tabs, flats on the pan, names elsewhere. */
